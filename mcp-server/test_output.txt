@@ -1,0 +1,87 @@
+握手成功： style-library 0.1.0 協定 2025-06-18
+工具： ['search_styles', 'get_style']
+
+>>> search_styles {'query': '輕快'}  isError=False
+找到 1 張（用 get_style 取完整內容）：
+- video-bounce-flat｜彈跳色塊｜影片｜感覺：輕快、親切、乾淨
+  指令：做一支輕快又乾淨的教學短片，畫面是幾個彩色色塊一個一個彈出來講重點，看起來很親切、不嚇人。
+
+>>> search_styles {'query': '', 'type': 'cover'}  isError=False
+找到 3 張（用 get_style 取完整內容）：
+- cover-big-word｜大字直球｜封面｜感覺：直接、醒目、讓人想點
+  指令：做一張 YouTube 封面，一個很大的短詞配一個簡單的圖示，只用兩個顏色，縮到手機大小也讀得出來。
+- cover-one-object｜一物一句｜封面｜感覺：乾淨、高質感、好奇
+  指令：做一張很乾淨的封面，正中間只放一個物件，下面一句話，四周留很多空白，像一張小海報。
+- cover-skill-tree｜技能樹角落｜封面｜感覺：有成就感、像遊戲、品牌感
+  指令：做一張封面，一角固定放一棵小小的技能樹，亮起來的那一格就是這支影片教的技能，主標題寫在中間。
+
+>>> search_styles {'query': '教學封面 醒目', 'type': 'cover'}  isError=False
+找到 1 張（用 get_style 取完整內容）：
+- cover-big-word｜大字直球｜封面｜感覺：直接、醒目、讓人想點
+  指令：做一張 YouTube 封面，一個很大的短詞配一個簡單的圖示，只用兩個顏色，縮到手機大小也讀得出來。
+
+>>> get_style {'name': 'video-bounce-flat'}  isError=False
+---
+name: video-bounce-flat
+title: 彈跳色塊
+type: video
+tags: [輕快, 親切, 乾淨]
+preview_kind: mock
+source: 參考 MG Styles 15 的 01 Flat Vector（https://github.com/Vincentwei1021/mg-styles-15），只取觀念，重寫成小模組，沒有複製原文或程式
+license: 原作 MIT，© 2026 Vincentwei1021；本卡文字為自寫
+---
+
+## 一句話指令
+做一支輕快又乾淨的教學短片，畫面是幾個彩色色塊一個一個彈出來講重點，看起來很親切、不嚇人。
+
+## 系統規則
+每個東西出場都是「先縮一下、衝出去、再彈回來」，而且同一時間只有一個主角在動，其他的晚一點點依序跟上。
+
+## 導演筆記
+- 底色乾淨，用 3 到 4 個很亮的顏色，不要漸層。
+- 彈的感覺可以用這條曲線：cubic-bezier(0.34, 1.56, 0.64, 1)。
+- 後面的東西比前面的晚 0.05 到 0.1 秒出現就夠了，太慢會拖。
+- 換場景時用一塊顏色掃過去，不要淡入淡出。
+- 一支短片只講一件事，例如「ChatGPT 是什麼」。
+
+
+>>> get_style {'name': '技能樹角落'}  isError=False
+---
+name: cover-skill-tree
+title: 技能樹角落
+type: cover
+tags: [有成就感, 像遊戲, 品牌感]
+preview_kind: real
+source: 自寫
+license: 自寫，歸 Neil 所有
+---
+
+## 一句話指令
+做一張封面，一角固定放一棵小小的技能樹，亮起來的那一格就是這支影片教的技能，主標題寫在中間。
+
+## 系統規則
+技能樹的位置和大小固定在右下角，每支影片只亮其中一格，其他的灰灰的，讓人看到就知道是這個頻道。
+
+## 導演筆記
+- 技能樹畫簡單點：5 到 7 個圓點，用線連起來。
+- 亮的那格用品牌最亮的顏色，加一點光暈。
+- 主標題最多 8 個字，不要和技能樹搶位置。
+- 做成系列後，觀眾可以一眼看出自己學到哪一格。
+
+
+>>> get_style {'name': '不存在的卡'}  isError=False
+找不到「不存在的卡」。目前有這些卡：
+- carousel-before-after｜好壞對照
+- carousel-one-tip｜一頁一招
+- carousel-step-ladder｜步驟階梯
+- cover-big-word｜大字直球
+- cover-one-object｜一物一句
+- cover-skill-tree｜技能樹角落
+- photo-honest-portrait｜自然人像
+- photo-screen-glow｜螢幕亮點
+- photo-soft-desk｜窗光桌面
+- video-bounce-flat｜彈跳色塊
+- video-shape-morph｜形狀變身
+- video-sticker-explainer｜貼紙解說
+
+全部呼叫完成

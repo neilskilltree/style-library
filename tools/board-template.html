@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>風格庫看板</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#f5f4f1;color:#222;padding-bottom:300px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:14px 20px;z-index:5}
+h1{margin:0 0 10px;font-size:20px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#q{flex:1;min-width:200px;padding:10px 14px;font-size:16px;border:1px solid #bbb;border-radius:10px}
+.chip{border:1px solid #bbb;background:#fff;border-radius:99px;padding:8px 14px;cursor:pointer;font-size:14px}
+.chip.on{background:#222;color:#fff;border-color:#222}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:20px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px #0002;cursor:pointer;display:flex;flex-direction:column;border:2px solid transparent}
+.card.picked{border-color:#222;box-shadow:0 0 0 3px #2222}
+.pv{background:#e9e7e2;height:230px;display:flex;align-items:center;justify-content:center;position:relative}
+.pv img{max-width:100%;max-height:100%;object-fit:contain}
+.ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#8a857c;font-size:15px;background:repeating-linear-gradient(45deg,#eceae5 0 12px,#e4e1db 12px 24px)}
+.ph.tall{height:200px;border-radius:10px}
+.kind.todo{background:#8a857ccc}
+.kind{position:absolute;left:8px;top:8px;font-size:12px;padding:3px 9px;border-radius:99px;background:#000a;color:#fff}
+.kind.real{background:#2b8a3ecc}
+.pick{position:absolute;right:8px;top:8px;z-index:2;border:1px solid #222;background:#fff;border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer;font-weight:600}
+.card.picked .pick{background:#222;color:#fff}
+.b{padding:12px 14px}
+.t{font-weight:700;font-size:17px}
+.ty{font-size:12px;color:#777;margin-left:6px;font-weight:400}
+.tags span{display:inline-block;font-size:12px;background:#eef;border-radius:99px;padding:2px 9px;margin:6px 4px 0 0}
+.o{font-size:14px;color:#444;margin-top:8px;line-height:1.55}
+#modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+#modal .in{background:#fff;border-radius:16px;max-width:900px;width:100%;max-height:92vh;overflow:auto;padding:20px}
+#modal img{max-width:100%;border-radius:10px;background:#e9e7e2}
+.sec{margin-top:16px}
+.sec h3{margin:0 0 6px;font-size:15px;color:#555}
+.sec p,.sec li{line-height:1.7;margin:0}
+.btn{padding:8px 14px;border:1px solid #222;border-radius:8px;background:#222;color:#fff;cursor:pointer;font-size:14px;margin-right:8px}
+.btn.l{background:#fff;color:#222}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.meta{font-size:12px;color:#888;margin-top:16px;line-height:1.6}
+.none{padding:40px;color:#888}
+#tray{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;box-shadow:0 -8px 28px #0001;z-index:6;padding:12px 20px 14px}
+.tray-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.tray-top h2{margin:0;font-size:15px;flex:1}
+.picks{display:flex;flex-wrap:wrap;gap:8px;min-height:36px;margin-bottom:10px}
+.chip-pick{display:flex;align-items:center;gap:6px;background:#f5f4f1;border:1px solid #ddd;border-radius:10px;padding:4px 8px 4px 10px;font-size:13px}
+.chip-pick select{border:1px solid #ccc;border-radius:6px;padding:3px 6px;font-size:12px;background:#fff}
+.chip-pick .x{border:0;background:none;cursor:pointer;font-size:16px;line-height:1;color:#666;padding:0 4px}
+.form{display:grid;grid-template-columns:160px 1fr 220px;gap:12px;align-items:start}
+@media (max-width:900px){.form{grid-template-columns:1fr}}
+label.k{display:block;font-size:12px;color:#666;margin-bottom:4px}
+.types{display:flex;flex-direction:column;gap:4px}
+.types label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+textarea,input[type=text],#notes-size,#notes-lang,#notes-count{width:100%;padding:8px 10px;font-size:14px;border:1px solid #bbb;border-radius:8px;font-family:inherit}
+textarea{min-height:72px;resize:vertical}
+.notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}
+.notes .k{grid-column:1/-1}
+.actions{display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.actions .btn{margin:0;width:100%;text-align:center;padding:10px 14px}
+.hint{font-size:12px;color:#888;margin:0}
+#toast{position:fixed;bottom:16px;right:24px;background:#222;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:20;font-size:14px}
+#briefbox{display:none;margin-top:10px}
+#briefbox.show{display:block}
+#briefbox textarea{min-height:120px;font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <h1>風格庫看板 <small style="font-weight:400;color:#888;font-size:13px">共 __N__ 張 · 選卡後貼文案，複製給 Claude 或 Codex</small></h1>
+  <div class="bar"><input id="q" placeholder="搜尋：感覺、主題、卡名（例如 輕快、封面、一頁一招）"><span id="chips"></span></div>
+</header>
+<main id="grid"></main>
+<div id="modal"><div class="in" id="mi"></div></div>
+
+<div id="tray">
+  <div class="tray-top">
+    <h2 id="pick-count">還沒選卡</h2>
+    <button class="btn l" type="button" id="clear-picks">清空</button>
+  </div>
+  <div class="picks" id="picks"></div>
+  <div class="form">
+    <div>
+      <span class="k">要做</span>
+      <div class="types" id="out-types"></div>
+    </div>
+    <div>
+      <label class="k" for="script">腳本或文案（會原樣交給 Agent，請貼確定要用的字）</label>
+      <textarea id="script" placeholder="把這次要出現的文字、腳本貼在這裡。"></textarea>
+      <div class="notes">
+        <label class="k" for="notes-size">備註（都是選填）</label>
+        <input type="text" id="notes-size" placeholder="尺寸或比例，例如 1280×720、4:5">
+        <input type="text" id="notes-lang" placeholder="語言，例如 繁體中文">
+        <input type="text" id="notes-count" placeholder="頁數或長度，例如 5 頁、15 秒">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" id="copy-full">複製給 Agent</button>
+      <button class="btn l" type="button" id="copy-short">複製短版</button>
+      <p class="hint">短版只放卡片路徑和文案，適合已經能讀這個資料夾或網站的 Agent。</p>
+    </div>
+  </div>
+  <p class="hint" style="margin-top:8px"><button class="btn l" type="button" id="toggle-brief" style="width:auto;padding:4px 10px;font-size:12px">查看剛才複製的內容</button></p>
+  <div id="briefbox"><label class="k" for="brief-out">剛才複製的內容（也可在這裡再選一次）</label><textarea id="brief-out" readonly></textarea></div>
+</div>
+<div id="toast"></div>
+
+<script>
+// 如果把風格庫放到 GitHub Pages，把這裡改成網站根網址，例如 "https://你的帳號.github.io/style-library/"
+// 留空則用相對路徑（自動判斷這頁是在根目錄還是 board/ 裡）。
+const BASE_URL = "";
+
+const CARDS = __DATA__;
+const TL = __TL__;
+const OUTS = [
+  {v:"cover", l:"封面"},
+  {v:"carousel", l:"輪播貼文"},
+  {v:"photo", l:"照片"},
+  {v:"video", l:"影片"}
+];
+const ROLES = [
+  {v:"", l:"不指定角色"},
+  {v:"text", l:"文字 text"},
+  {v:"colour", l:"顏色 colour"},
+  {v:"motion", l:"動態 motion"},
+  {v:"layout", l:"版面 layout"},
+  {v:"overall", l:"整體 overall"}
+];
+const ROLE_L = Object.fromEntries(ROLES.map(r => [r.v, r.l]));
+
+let type = "all";
+const picks = []; // {name, role}
+let lastBrief = "";
+window.__lastBrief = "";
+
+const $ = s => document.querySelector(s);
+const esc = s => (s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const cardBy = n => CARDS.find(x => x.name === n);
+const picked = n => picks.some(p => p.name === n);
+
+function chips(){
+  const ts = ["all", ...Object.keys(TL)];
+  $("#chips").innerHTML = ts.map(t => `<button class="chip ${t==type?"on":""}" data-t="${t}" type="button">${t=="all"?"全部":TL[t]}</button>`).join(" ");
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { type = b.dataset.t; chips(); render(); });
+}
+const kind = c => !c.img ? '<span class="kind todo">預覽圖待補</span>' : (c.preview_kind == "real" ? '<span class="kind real">真實範例圖</span>' : '<span class="kind">示意圖（非真實成品）</span>');
+const ph = '<div class="ph" role="img" aria-label="預覽圖待補"><span>預覽圖待補</span></div>';
+
+function render(){
+  const q = $("#q").value.trim().toLowerCase();
+  const list = CARDS.filter(c => (type=="all"||c.type==type) && (!q || (c.name+c.title+c.tags.join(" ")+c.order+c.rule+c.notes).toLowerCase().includes(q)));
+  $("#grid").innerHTML = list.length ? list.map(c => `<div class="card${picked(c.name)?" picked":""}" data-n="${c.name}">
+    <div class="pv">${kind(c)}${c.img?`<img src="${c.img}" alt="">`:ph}
+      <button class="pick" type="button" aria-pressed="${picked(c.name)}" data-pick="${c.name}">${picked(c.name)?"已選":"選這張"}</button>
+    </div>
+    <div class="b"><div><span class="t">${esc(c.title)}</span><span class="ty">${TL[c.type]||c.type}</span></div>
+    <div class="tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+    <div class="o">${esc(c.order)}</div></div></div>`).join("") : '<div class="none">沒有符合的卡</div>';
+  document.querySelectorAll(".card").forEach(e => e.onclick = ev => {
+    if (ev.target.closest("[data-pick]")) return;
+    openCard(e.dataset.n);
+  });
+  document.querySelectorAll("[data-pick]").forEach(b => b.onclick = ev => {
+    ev.stopPropagation();
+    toggle(b.dataset.pick);
+  });
+}
+
+function toggle(n){
+  const i = picks.findIndex(p => p.name === n);
+  if (i >= 0) picks.splice(i, 1);
+  else picks.push({name: n, role: ""});
+  render();
+  renderTray();
+}
+
+function renderTray(){
+  $("#pick-count").textContent = picks.length ? `已選 ${picks.length} 張（可跨類型混用）` : "還沒選卡";
+  $("#picks").innerHTML = picks.length ? picks.map(p => {
+    const c = cardBy(p.name);
+    const opts = ROLES.map(r => `<option value="${r.v}"${p.role===r.v?" selected":""}>${r.l}</option>`).join("");
+    return `<div class="chip-pick" data-n="${p.name}"><strong>${esc(c.title)}</strong><span style="color:#888">${TL[c.type]||c.type}</span>
+      <select data-role="${p.name}" aria-label="角色">${opts}</select>
+      <button class="x" type="button" data-del="${p.name}" aria-label="取消選取">×</button></div>`;
+  }).join("") : '<span class="hint">點卡片右上角的「選這張」。不同類型可以一起選。</span>';
+  document.querySelectorAll("[data-role]").forEach(s => s.onchange = () => {
+    const p = picks.find(x => x.name === s.dataset.role);
+    if (p) p.role = s.value;
+  });
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => toggle(b.dataset.del));
+}
+
+function openCard(n){
+  const c = cardBy(n);
+  const isOn = picked(n);
+  $("#mi").innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h2 style="margin:0">${esc(c.title)} <small style="color:#888;font-size:13px">${c.name}</small></h2>
+    <div><button class="btn${isOn?" l":""}" type="button" id="modal-pick">${isOn?"取消選取":"選這張"}</button><button class="btn l" type="button" onclick="closeM()">關閉</button></div></div>
+    <div class="tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+    <div class="sec">${c.img?`<img src="${c.img}"><div style="font-size:12px;color:#777;margin-top:4px">${c.preview_kind=="real"?"這是真實範例圖。":"這是示意圖，用簡單圖形表示節奏或構圖，不是真實影片或照片。"}</div>`:`<div class="ph tall"><span>預覽圖待補</span></div>`}</div>
+    <div class="sec"><h3>一句話指令</h3><p>${esc(c.order)}</p>
+      <p style="margin-top:8px"><button class="btn" type="button" onclick="cpCard('${c.name}','order')">複製指令</button>
+      <button class="btn l" type="button" onclick="cpCard('${c.name}','raw')">複製整張卡</button></p></div>
+    <div class="sec"><h3>系統規則</h3><p>${esc(c.rule)}</p></div>
+    ${c.notes?`<div class="sec"><h3>導演筆記</h3><p style="white-space:pre-line">${esc(c.notes)}</p></div>`:""}
+    ${c.prompt_en?`<div class="sec"><h3>英文提示詞</h3><p>${esc(c.prompt_en)}</p></div>`:""}
+    <div class="meta">來源：${esc(c.source)}<br>授權：${esc(c.license)}</div>`;
+  $("#modal-pick").onclick = () => { toggle(n); openCard(n); };
+  $("#modal").style.display = "flex";
+}
+function closeM(){ $("#modal").style.display = "none"; }
+
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { t.style.display = "none"; }, 1800);
+}
+
+function cpCard(n, k){
+  const c = cardBy(n);
+  copyText(k == "raw" ? c.raw : c.order).then(ok => toast(ok ? "已複製" : "複製失敗，請手動選取"));
+}
+
+function pageBase(){
+  const typed = (BASE_URL || "").trim();
+  if (typed) return typed.endsWith("/") ? typed : typed + "/";
+  const here = (location.pathname || "").replace(/\\/g, "/");
+  const inBoard = /\/board\/?(index\.html)?$/i.test(here);
+  return inBoard ? "../" : "";
+}
+function cardUrl(c){
+  return pageBase() + (c.path || (`cards/${c.type}/${c.name}.md`));
+}
+
+function job(){
+  const out = (document.querySelector("input[name=out]:checked") || {}).value || "";
+  return {
+    out,
+    outLabel: (OUTS.find(o => o.v === out) || {}).l || "",
+    script: $("#script").value.trim(),
+    size: $("#notes-size").value.trim(),
+    lang: $("#notes-lang").value.trim(),
+    count: $("#notes-count").value.trim()
+  };
+}
+
+function reqs(out){
+  const common = "只套用上面風格卡寫的規則；皮（顏色、字、圖）可以依這次文案更換，但不要另外發明一套風格，也不要整張參考圖照抄。";
+  if (out === "cover" || out === "carousel") {
+    return [
+      "用 HTML/CSS 排版，再截圖成 PNG。文案必須一字不改，不要自行改寫、精簡或翻譯。",
+      "先給 2–3 個不同方案（縮小圖即可），等我選定再出最終檔。",
+      out === "carousel" ? "每一頁分開出圖。" : "",
+      common
+    ].filter(Boolean);
+  }
+  if (out === "photo") {
+    return [
+      "先給 2–3 個構圖方案，等我選定再出最終檔。",
+      "如果畫面上要有字，字必須和文案完全一致。",
+      common
+    ];
+  }
+  if (out === "video") {
+    return [
+      "先給 3–4 張關鍵靜幀讓我過目，通過後再開始 render 成片。不要還沒確認就出成片。",
+      "如果畫面或字幕要出現文字，必須和文案完全一致。",
+      common
+    ];
+  }
+  return ["先給方案讓我挑，不要直接做最終檔。", common];
+}
+
+function buildBrief(kind){
+  const j = job();
+  const lines = [];
+  lines.push("請依下列風格卡，做一份「" + (j.outLabel || "（尚未指定類型）") + "」。");
+  lines.push("");
+  lines.push("【任務】");
+  lines.push("類型：" + (j.outLabel ? j.outLabel + "（" + j.out + "）" : "尚未指定，請先跟我確認"));
+  if (j.size) lines.push("尺寸／比例：" + j.size);
+  if (j.lang) lines.push("語言：" + j.lang);
+  if (j.count) lines.push("頁數或長度：" + j.count);
+  lines.push("");
+  if (j.script) {
+    lines.push("【文案／腳本】");
+    lines.push("以下文字請原樣使用，不要改字。");
+    lines.push(j.script);
+  } else {
+    lines.push("【文案／腳本】");
+    lines.push("這次沒有附文案。若畫面上需要文字，請先問我再做。");
+  }
+  lines.push("");
+  lines.push("【風格卡】");
+  if (!picks.length) {
+    lines.push("還沒選風格卡。");
+  } else {
+    lines.push("可跨類型混用。若有指定角色，請主要取用該部分的規則。");
+    picks.forEach((p, i) => {
+      const c = cardBy(p.name);
+      const role = p.role ? ROLE_L[p.role] : "不指定角色";
+      if (kind === "short") {
+        lines.push("- " + c.title + "（" + c.name + "）｜角色：" + role + "｜" + cardUrl(c));
+      } else {
+        lines.push("");
+        lines.push((i + 1) + ". " + c.title + "（" + c.name + "）｜" + (TL[c.type] || c.type) + "｜角色：" + role);
+        lines.push("感覺：" + c.tags.join("、"));
+        lines.push("一句話指令：" + c.order);
+        lines.push("系統規則：" + c.rule);
+        if (c.notes) {
+          lines.push("導演筆記：");
+          lines.push(c.notes);
+        }
+        if (c.prompt_en) {
+          lines.push("英文提示詞：" + c.prompt_en);
+        }
+      }
+    });
+  }
+  lines.push("");
+  lines.push("【產出要求】");
+  reqs(j.out).forEach(r => lines.push("- " + r));
+  return lines.join("\n").trim() + "\n";
+}
+
+async function copyText(text){
+  lastBrief = text;
+  window.__lastBrief = text;
+  const box = $("#brief-out");
+  box.value = text;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) {}
+  try {
+    box.focus();
+    box.select();
+    const ok = document.execCommand("copy");
+    box.setSelectionRange(0, 0);
+    box.blur();
+    return ok;
+  } catch (e) {
+    return false;
+  }
+}
+
+function doCopy(kind){
+  if (!picks.length) { toast("請先選至少一張風格卡"); return; }
+  if (!job().out) { toast("請先選要做的類型"); return; }
+  const text = buildBrief(kind);
+  copyText(text).then(ok => toast(ok ? (kind === "short" ? "已複製短版" : "已複製給 Agent") : "複製可能失敗，請從下方文字框再選一次"));
+}
+
+window.buildBrief = buildBrief;
+window.getPicks = () => picks.slice();
+
+$("#out-types").innerHTML = OUTS.map(o => `<label><input type="radio" name="out" value="${o.v}"> ${o.l}</label>`).join("");
+$("#toggle-brief").onclick = () => $("#briefbox").classList.toggle("show");
+$("#copy-full").onclick = () => doCopy("full");
+$("#copy-short").onclick = () => doCopy("short");
+$("#clear-picks").onclick = () => { picks.splice(0, picks.length); render(); renderTray(); };
+$("#modal").onclick = e => { if (e.target.id === "modal") closeM(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeM(); });
+$("#q").oninput = render;
+chips();
+render();
+renderTray();
+</script>
+</body>
+</html>

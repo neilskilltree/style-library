@@ -1,0 +1,6 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans CJK TC","Noto Sans TC",sans-serif;background:#e9e7e2;}
+.strip{display:flex;gap:20px;padding:0;background:#e9e7e2;width:max-content}
+.slide{width:540px;height:675px;position:relative;overflow:hidden;padding:48px}
+.fr{width:360px;height:640px;position:relative;overflow:hidden;border-radius:6px}
+.tag{position:absolute;right:10px;bottom:10px;font-size:15px;background:rgba(0,0,0,.6);color:#fff;padding:4px 10px;border-radius:99px;z-index:9}

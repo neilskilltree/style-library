@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="UTF-8" /><script src="assets/vendor/gsap.min.js"></script>
+<style>
+* { margin: 0; box-sizing: border-box; }
+html, body, #root { width: 1080px; height: 1920px; overflow: hidden; }
+#root { position: relative; background: #f4f3f5; }
+.scene { position: absolute; inset: 0; }
+#scene-a { background: linear-gradient(165deg, #f9f8f8, #f4f3f5 55%, #f1eef4); }
+#scene-b { background: radial-gradient(ellipse 70% 45% at 25% 30%, #64264a, #64264a00), radial-gradient(ellipse 60% 40% at 95% 70%, #4c2060, #4c206000), #421836; clip-path: circle(0px at 540px 960px); }
+#scene-c { background: linear-gradient(180deg, #e3f4ea, #d6efe0 60%, #cfe9da); clip-path: circle(0px at 540px 960px); }
+</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="12" data-fps="60" data-width="1080" data-height="1920">
+
+<div id="scene-a" class="scene">
+<div id="two-tone-title" data-composition-id="two-tone-title" data-composition-src="compositions/two-tone-title.html" data-variable-values='{"lines": "0.2 | 4.4 | 每天早上[5 分鐘] | 100 | 540,445 | #17141b | #f2958a,#cbaedb,#9accf2"}' data-start="0" data-duration="4.4" data-track-index="2" data-width="1080" data-height="1920"></div>
+<div id="option-pills" data-composition-id="option-pills" data-composition-src="compositions/option-pills.html" data-variable-values='{"pills": "收信 | #b2434a | 1.2 | -1\n排行程 | #56318e | 1.8 | -1\n寫草稿 | #1c6b4c | 2.4 | -1", "enterAt": 0.6, "top": 900}' data-start="0" data-duration="4.4" data-track-index="3" data-width="1080" data-height="1920"></div>
+</div>
+
+<div id="scene-b" class="scene">
+<div id="title-b" data-composition-id="title-b" data-composition-src="compositions/title-b.html" data-variable-values='{"lines": "0.3 | 4 | [收信]交給它 | 100 | 540,445 | #ffffff | #f9b6dc"}' data-start="4.2" data-duration="4.2" data-track-index="4" data-width="1080" data-height="1920"></div>
+<div id="phone-checklist" data-composition-id="phone-checklist" data-composition-src="compositions/phone-checklist.html" data-variable-values='{"appName": "信件助理", "prompt": "", "heading": "今天的信", "items": "0.9 | chat | 回覆客戶詢價\n1.4 | calendar | 會議排進行事曆\n1.9 | flag | 標出要我決定的信\n-1 | star | 週報草稿", "listAt": 0.5, "shiftX": 0, "accent": "#b2434a", "iconColor": "#56318e", "listWidth": 515}' data-start="4.2" data-duration="4.2" data-track-index="5" data-width="1080" data-height="1920"></div>
+</div>
+
+<div id="scene-c" class="scene">
+<div id="title-c" data-composition-id="title-c" data-composition-src="compositions/title-c.html" data-variable-values='{"lines": "0.3 | 3.8 | 每週[省下 3 小時] | 92 | 540,445 | #17141b | #1c6b4c"}' data-start="8.2" data-duration="3.8" data-track-index="6" data-width="1080" data-height="1920"></div>
+<div id="chart-grid" data-composition-id="chart-grid" data-composition-src="compositions/chart-grid.html" data-variable-values='{"cards": "0.6 | 收信 | 每天少看 40 封 | bars | #b2434a | 40,95,66 | \n1.1 | 排程 | 會議自己對時間 | columns | #56318e | 20,40,60,80,100,70 | \n1.6 | 草稿 | 5 分鐘生出初稿 | line | #1c6b4c | 10,30,25,60,70,95 | ", "enterAt": 0, "top": 700}' data-start="8.2" data-duration="3.8" data-track-index="7" data-width="1080" data-height="1920"></div>
+</div>
+
+<div id="progress-tabs" data-composition-id="progress-tabs" data-composition-src="compositions/progress-tabs.html" data-variable-values='{"tabs": "01 開場, 02 收信, 03 成果", "active": "0.3:1, 4.3:2, 8.3:3", "enterAt": -1, "activeColor": "#17141b", "activeText": "#ffffff", "idleColor": "#ffffffa0", "idleText": "#3e3e42", "top": 300}' data-start="0" data-duration="12" data-track-index="8" data-width="1080" data-height="1920"></div>
+
+<div id="clearing-captions" data-composition-id="clearing-captions" data-composition-src="compositions/clearing-captions.html" data-variable-values='{"lines": "0.2 | 2.1 | 每天早上只花[5 分鐘] | light\n2.2 | 4.1 | 把雜事交給 AI | light\n4.3 | 6.2 | 它先幫我[整理信件] | dark\n6.3 | 8.1 | 要我決定的才留下來 | dark\n8.3 | 10.1 | 一週下來 | light\n10.2 | 11.9 | 我省下[3 小時] | light"}' data-start="0" data-duration="12" data-track-index="9" data-width="1080" data-height="1920"></div>
+
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+// 新畫面從一個點擴散開來，越放越快（跟零件庫說明的換場一樣）
+function circleWipe(scene, seconds, center) {
+  tl.fromTo(scene, { clipPath: `circle(0px at ${center})` }, { clipPath: `circle(2300px at ${center})`, duration: 0.25, ease: "power2.in" }, seconds);
+}
+circleWipe("#scene-b", 4.2, "540px 960px");
+circleWipe("#scene-c", 8.2, "540px 960px");
+tl.set({}, {}, 12);
+window.__timelines["main"] = tl;
+</script></body></html>

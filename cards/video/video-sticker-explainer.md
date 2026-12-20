@@ -2,7 +2,7 @@
 name: video-sticker-explainer
 title: 貼紙解說
 type: video
-tags: [資訊多, 冷靜, 像知識頻道]
+tags: [舊版靈感, 資訊多, 冷靜, 像知識頻道]
 preview_kind: mock
 source: 參考 MG Styles 15 的 19 Sticker Explainer（https://github.com/Vincentwei1021/mg-styles-15），只取觀念，重寫成小模組，沒有複製原文或程式
 license: 原作 MIT，© 2026 Vincentwei1021；本卡文字為自寫
@@ -15,6 +15,7 @@ license: 原作 MIT，© 2026 Vincentwei1021；本卡文字為自寫
 所有圖片都加同樣粗的白邊，變成同一種貼紙質感；旁白每講一句，畫面就多出一個新東西，鏡頭跟著它移過去。
 
 ## 導演筆記
+- 舊版靈感（2026-12-21）：這張卡不是從復刻合格的作品整理出來的，沒有可以直接用的動畫零件，只當靈感參考，不再往下加。
 - 顏色最多 2 到 3 個，底色用灰藍或米白，看起來才穩。
 - 字體用粗細一致的黑體，不要花俏。
 - 鏡頭移動要慢慢開始、慢慢停，不要突然轉。

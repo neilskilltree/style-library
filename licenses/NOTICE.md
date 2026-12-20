@@ -1,6 +1,6 @@
 # 授權與來源說明
 
-- 14 張卡的文字都是自己重寫的。看板和 MCP server 也都是自己做的；預覽圖都是自己做的（用 HTML 畫面截圖產生）。
+- 15 張卡的文字都是自己寫的。看板和 MCP server 也都是自己做的；預覽圖都是自己做的。
 - 3 張影片卡（彈跳色塊、貼紙解說、形狀變身）參考了 MG Styles 15
   （https://github.com/Vincentwei1021/mg-styles-15，MIT，© 2026 Vincentwei1021）的風格觀念。
   只取觀念，沒有複製原文或程式碼。授權全文見 `MG-Styles-15-MIT-LICENSE.txt`，來源也寫在每張卡的 source / license 欄位。
@@ -11,6 +11,13 @@
 - 2 張影片卡（毛絨毛線世界、岩彩國風）的畫風取自 Alibaba Cloud 官方 Wan 3.0 demo
   （YouTube 530CbkxogZc，約 02:50–03:05）。卡片文字是自己寫的，只沿用業界通用的畫風名稱（plush、Chinese rock-color painting／岩彩）。
   原本的預覽圖是這支 demo 的截圖，屬第三方內容，公開前已移除；這兩張卡在看板上顯示「預覽圖待補」。
+
+- 影片卡「柔和科技風」（2026-12-21 新增）的節奏和版面學自傑森所長（@jasonxtsai）的短影音「四個 AI 代理差在哪？」。
+  這支片是在 motion-library 復刻練習用的，原片、原片的角色和截圖都沒有放進這裡。
+  預覽片 `previews/video-soft-tech.mp4` 和預覽圖是用自己做的零件、自己寫的文字重新做的，沒有角色。
+  字型是 Google Fonts 的 Noto Sans TC、Noto Serif TC、Newsreader，都是 SIL OFL 授權。
+- 另外 5 張影片卡（彈跳色塊、毛絨毛線世界、岩彩國風、形狀變身、貼紙解說）在 2026-12-21 標成「舊版靈感」，
+  因為它們不是從復刻合格的作品整理出來的，只當靈感參考。
 
 ## 公開前檢查（2026-12-08）
 

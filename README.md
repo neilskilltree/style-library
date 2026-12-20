@@ -21,7 +21,7 @@ style-library/
 ├─ index.html          看板（GitHub Pages 也用這份）
 ├─ board/index.html    同一份看板
 ├─ cards/              風格卡（純文字 .md），分 video / photo / carousel / cover
-├─ previews/           預覽圖 PNG
+├─ previews/           預覽圖 PNG（影片卡也可以放一支會動的 mp4）
 ├─ previews-src/       預覽圖的 HTML 原始檔
 ├─ mcp-server/         MCP server（選用）
 ├─ tools/              產生看板、重做預覽圖
@@ -56,6 +56,13 @@ license: 自寫，歸 Neil 所有
 ```
 
 寫卡的原則：寫「感覺」和「一條可重複用的規則」，不要整支影片或整張圖照抄；皮（顏色、字、圖）要能換。
+
+## 影片卡
+
+- 新的影片卡一定要來自 motion-library 復刻合格的作品，並附一支會動的預覽，放在 `previews/卡名.mp4`。
+  第一張是「柔和科技風」（`cards/video/video-soft-tech.md`）。
+- 預覽片裡的文字和角色要是自己的，不放原片的角色和截圖，因為這個 repo 是公開的。
+- 舊的 5 張影片卡標成「舊版靈感」，只當靈感參考，不再往下加。
 
 ## 新增一張卡
 

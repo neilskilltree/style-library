@@ -2,7 +2,7 @@
 name: video-rock-color
 title: 岩彩國風
 type: video
-tags: [典雅, 東方, 夢幻, 金碧]
+tags: [舊版靈感, 典雅, 東方, 夢幻, 金碧]
 preview_kind: pending
 source: 自寫。畫風取自 Alibaba Cloud 官方 Wan 3.0 demo（YouTube 530CbkxogZc 02:58–03:05）；名稱對照 Alibaba Cloud Wan3.0 文件的範例提示詞
 license: 卡片文字自寫，歸 Neil 所有；沒有預覽圖（原 demo 截圖不公開）
@@ -15,6 +15,7 @@ license: 卡片文字自寫，歸 Neil 所有；沒有預覽圖（原 demo 截�
 顏色以石青、石綠的藍綠配金箔的金色為主，表面要有礦物顆粒感和金箔碎點；不要用黑色粗線條勾邊，也不要用霓虹色。
 
 ## 導演筆記
+- 舊版靈感（2026-12-21）：這張卡不是從復刻合格的作品整理出來的，沒有可以直接用的動畫零件，只當靈感參考，不再往下加。
 - 感覺：典雅、安靜、像一幅會動的古畫。
 - 業界名稱：主名 Chinese rock-color painting（岩彩）；也叫 mineral-pigment painting（礦物彩）。敦煌壁畫屬於同一種礦物顏料傳統，有人叫 Dunhuang style（敦煌風），但範圍比較寬。
 - 什麼時候用：中國神話或傳說、古詩詞、節慶、想要東方美感的形象片。

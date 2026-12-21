@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """把 previews-src/*.html 截成 previews/*.png。需要 playwright + chromium（只有重做預覽圖才需要）。
-用法：python3 tools/render_previews.py [卡片名稱 ...]"""
+用法：uv run --with playwright tools/render_previews.py [卡片名稱 ...]"""
 import sys, re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent

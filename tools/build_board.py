@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """把 cards/ 變成獨立看板：同時寫入 board/index.html 和根目錄 index.html（圖片嵌在檔案裡，單檔可帶走，也可放上 GitHub Pages）。
 只用標準函式庫（有裝 Pillow 會自動把預覽圖縮小，沒裝也行）。
-用法：python3 tools/build_board.py"""
+用法：uv run tools/build_board.py"""
 import base64, html, io, json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))

@@ -12,7 +12,7 @@
 4. 按「複製給 Agent」，會得到一份完整說明（含每張卡的指令和規則），直接貼給 Claude 或 Codex。
 5. 若對方已經能讀這個資料夾，或之後有 GitHub Pages 網址，可以用「複製短版」：只放卡片路徑和文案，比較短。
 
-改完卡片後，執行 `python3 tools/build_board.py`，會同時更新 `index.html` 和 `board/index.html`。
+改完卡片後，執行 `uv run tools/build_board.py`，會同時更新 `index.html` 和 `board/index.html`。
 
 ## 裡面有什麼
 
@@ -67,8 +67,8 @@ license: 自寫，歸 Neil 所有
 ## 新增一張卡
 
 1. 複製 `cards/` 底下任一張，放進對應類型資料夾，改檔名和開頭的 name（不能重複）、title、type、tags，再寫指令和規則。
-2. （選填）要有預覽圖：在 `previews-src/` 放一個同名 `.html`，執行 `python3 tools/render_previews.py 卡名`（需要 `pip install playwright`）。沒有圖，看板上會顯示「預覽圖待補」，卡片照樣能用。
-3. 執行 `python3 tools/build_board.py`。
+2. （選填）要有預覽圖：在 `previews-src/` 放一個同名 `.html`，執行 `uv run --with playwright tools/render_previews.py 卡名`。沒有圖，看板上會顯示「預覽圖待補」，卡片照樣能用。
+3. 執行 `uv run tools/build_board.py`。
 
 ## 放到 GitHub Pages（還沒發布）
 

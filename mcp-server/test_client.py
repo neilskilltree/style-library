@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """用官方 MCP Python SDK 當 client，實際連 server.py 做握手和呼叫工具。
-需要：pip install mcp（只有測試需要，server 本身不用）。
-用法：python3 mcp-server/test_client.py"""
+用法：uv run --with mcp mcp-server/test_client.py（mcp 只有測試需要，server 本身不用）"""
 import asyncio, sys
 from pathlib import Path
 from mcp import ClientSession, StdioServerParameters

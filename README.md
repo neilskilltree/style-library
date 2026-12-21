@@ -41,6 +41,8 @@ title: 大字直球
 type: cover                 ← video / photo / carousel / cover
 tags: [直接, 醒目]
 preview_kind: real          ← real=真實範例圖，mock=示意圖
+colors: [#1d2b53, #ffd23f]  ← 選填：主色。沒寫的話看板從預覽圖自動取色
+fonts: [Noto Sans TC]       ← 選填：用到的字型
 source: 自寫
 license: 自寫，歸 Neil 所有
 ---
@@ -54,6 +56,8 @@ license: 自寫，歸 Neil 所有
 ## 導演筆記
 （選填：給執行的 AI 看的小提醒）
 ```
+
+看板上，標了「舊版靈感」的卡預設藏起來，按「顯示舊版靈感」才會出現；沒有預覽圖的卡排在最後。
 
 寫卡的原則：寫「感覺」和「一條可重複用的規則」，不要整支影片或整張圖照抄；皮（顏色、字、圖）要能換。
 

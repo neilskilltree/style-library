@@ -6,7 +6,8 @@
 <title>風格庫看板</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#f5f4f1;color:#222;padding-bottom:300px}
+body{margin:0;font-family:"Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#f5f4f1;color:#222;padding-bottom:90px}
+body.tray-open{padding-bottom:min(75vh,440px)}
 header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:14px 20px;z-index:5}
 h1{margin:0 0 10px;font-size:20px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -15,7 +16,9 @@ h1{margin:0 0 10px;font-size:20px}
 .chip.on{background:#222;color:#fff;border-color:#222}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:20px}
 .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px #0002;cursor:pointer;display:flex;flex-direction:column;border:2px solid transparent}
-.card.picked{border-color:#222;box-shadow:0 0 0 3px #2222}
+.card{transition:border-color .15s,box-shadow .15s,transform .15s}
+.card:hover{box-shadow:0 4px 14px #0002;transform:translateY(-1px)}
+.card.picked{border-color:#2f6fed;box-shadow:0 0 0 4px #2f6fed33}
 .pv{background:#e9e7e2;height:230px;display:flex;align-items:center;justify-content:center;position:relative}
 .pv img{max-width:100%;max-height:100%;object-fit:contain}
 .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#8a857c;font-size:15px;background:repeating-linear-gradient(45deg,#eceae5 0 12px,#e4e1db 12px 24px)}
@@ -24,7 +27,17 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:
 .kind{position:absolute;left:8px;top:8px;font-size:12px;padding:3px 9px;border-radius:99px;background:#000a;color:#fff}
 .kind.real{background:#2b8a3ecc}
 .pick{position:absolute;right:8px;top:8px;z-index:2;border:1px solid #222;background:#fff;border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer;font-weight:600}
-.card.picked .pick{background:#222;color:#fff}
+.pick:hover{background:#f0f0f0}
+.card.picked .pick{background:#2f6fed;border-color:#2f6fed;color:#fff}
+.chip.old{border-style:dashed}
+.sw{display:flex;gap:5px;margin-top:10px;align-items:center}
+.sw i{width:18px;height:18px;border-radius:50%;border:1px solid #0002;display:inline-block}
+.fonts{font-size:12px;color:#666;margin-top:6px}
+.swl{display:flex;flex-wrap:wrap;gap:10px}
+.swl button{display:flex;align-items:center;gap:6px;border:1px solid #ddd;background:#fff;border-radius:8px;padding:4px 8px 4px 4px;cursor:pointer;font:12px ui-monospace,monospace;color:#444}
+.swl button i{width:26px;height:26px;border-radius:6px;border:1px solid #0002}
+.more{grid-column:1/-1;color:#888;font-size:14px;text-align:center;padding:4px 0 10px}
+.more button{border:0;background:none;color:#2f6fed;cursor:pointer;font-size:14px;text-decoration:underline}
 .b{padding:12px 14px}
 .t{font-weight:700;font-size:17px}
 .ty{font-size:12px;color:#777;margin-left:6px;font-weight:400}
@@ -41,9 +54,16 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .meta{font-size:12px;color:#888;margin-top:16px;line-height:1.6}
 .none{padding:40px;color:#888}
-#tray{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;box-shadow:0 -8px 28px #0001;z-index:6;padding:12px 20px 14px}
+#tray{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;box-shadow:0 -8px 28px #0001;z-index:6;padding:12px 20px 14px;max-height:75vh;overflow:auto}
+#tray.min{padding:10px 20px}
+#tray.min .tray-body{display:none}
+#tray.min .tray-top{margin-bottom:0}
+#tray.bump{animation:bump .35s}
+@keyframes bump{40%{background:#eaf1ff}}
+#tray-hint{font-size:13px;color:#888;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tray-top .btn,.tray-top h2{white-space:nowrap}
 .tray-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.tray-top h2{margin:0;font-size:15px;flex:1}
+.tray-top h2{margin:0;font-size:15px}
 .picks{display:flex;flex-wrap:wrap;gap:8px;min-height:36px;margin-bottom:10px}
 .chip-pick{display:flex;align-items:center;gap:6px;background:#f5f4f1;border:1px solid #ddd;border-radius:10px;padding:4px 8px 4px 10px;font-size:13px}
 .chip-pick select{border:1px solid #ccc;border-radius:6px;padding:3px 6px;font-size:12px;background:#fff}
@@ -77,8 +97,11 @@ textarea{min-height:72px;resize:vertical}
 <div id="tray">
   <div class="tray-top">
     <h2 id="pick-count">還沒選卡</h2>
+    <span id="tray-hint"></span>
     <button class="btn l" type="button" id="clear-picks">清空</button>
+    <button class="btn" type="button" id="tray-toggle">收起</button>
   </div>
+  <div class="tray-body">
   <div class="picks" id="picks"></div>
   <div class="form">
     <div>
@@ -103,6 +126,7 @@ textarea{min-height:72px;resize:vertical}
   </div>
   <p class="hint" style="margin-top:8px"><button class="btn l" type="button" id="toggle-brief" style="width:auto;padding:4px 10px;font-size:12px">查看剛才複製的內容</button></p>
   <div id="briefbox"><label class="k" for="brief-out">剛才複製的內容（也可在這裡再選一次）</label><textarea id="brief-out" readonly></textarea></div>
+  </div>
 </div>
 <div id="toast"></div>
 
@@ -130,6 +154,9 @@ const ROLES = [
 const ROLE_L = Object.fromEntries(ROLES.map(r => [r.v, r.l]));
 
 let type = "all";
+let showOld = false;
+let trayOpen = false;
+const OLD_N = CARDS.filter(c => c.old).length;
 const picks = []; // {name, role}
 let lastBrief = "";
 window.__lastBrief = "";
@@ -141,22 +168,32 @@ const picked = n => picks.some(p => p.name === n);
 
 function chips(){
   const ts = ["all", ...Object.keys(TL)];
-  $("#chips").innerHTML = ts.map(t => `<button class="chip ${t==type?"on":""}" data-t="${t}" type="button">${t=="all"?"全部":TL[t]}</button>`).join(" ");
-  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { type = b.dataset.t; chips(); render(); });
+  $("#chips").innerHTML = ts.map(t => `<button class="chip ${t==type?"on":""}" data-t="${t}" type="button">${t=="all"?"全部":TL[t]}</button>`).join(" ")
+    + (OLD_N ? ` <button class="chip old ${showOld?"on":""}" id="old-chip" type="button" aria-pressed="${showOld}">${showOld?"隱藏":"顯示"}舊版靈感（${OLD_N}）</button>` : "");
+  document.querySelectorAll(".chip[data-t]").forEach(b => b.onclick = () => { type = b.dataset.t; chips(); render(); });
+  if (OLD_N) $("#old-chip").onclick = () => { showOld = !showOld; chips(); render(); };
 }
 const kind = c => !c.img ? '<span class="kind todo">預覽圖待補</span>' : (c.preview_kind == "real" ? '<span class="kind real">真實範例圖</span>' : '<span class="kind">示意圖（非真實成品）</span>');
+const swatches = c => c.colors && c.colors.length ? `<div class="sw" title="${c.colors_from=="card"?"卡片指定的配色":"從預覽圖取的主要顏色"}">${c.colors.map(h=>`<i style="background:${h}"></i>`).join("")}</div>` : "";
+const fonts = c => c.fonts && c.fonts.length ? `<div class="fonts">字型：${c.fonts.map(esc).join("、")}</div>` : "";
 const ph = '<div class="ph" role="img" aria-label="預覽圖待補"><span>預覽圖待補</span></div>';
 
 function render(){
   const q = $("#q").value.trim().toLowerCase();
-  const list = CARDS.filter(c => (type=="all"||c.type==type) && (!q || (c.name+c.title+c.tags.join(" ")+c.order+c.rule+c.notes).toLowerCase().includes(q)));
-  $("#grid").innerHTML = list.length ? list.map(c => `<div class="card${picked(c.name)?" picked":""}" data-n="${c.name}">
+  const match = CARDS.filter(c => (type=="all"||c.type==type) && (!q || (c.name+c.title+c.tags.join(" ")+c.order+c.rule+c.notes+(c.fonts||[]).join(" ")).toLowerCase().includes(q)));
+  // 有預覽圖的排前面，舊版靈感排最後（預設先藏起來）
+  const rank = c => (c.old ? 2 : 0) + (c.img ? 0 : 1);
+  const list = match.filter(c => showOld || !c.old).map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(x => x[0]);
+  const hidden = match.length - list.length;
+  const more = hidden ? `<div class="more">另有 ${hidden} 張舊版靈感卡沒顯示。<button type="button" id="show-old">顯示</button></div>` : "";
+  $("#grid").innerHTML = (list.length ? list.map(c => `<div class="card${picked(c.name)?" picked":""}" data-n="${c.name}">
     <div class="pv">${kind(c)}${c.img?`<img src="${c.img}" alt="">`:ph}
-      <button class="pick" type="button" aria-pressed="${picked(c.name)}" data-pick="${c.name}">${picked(c.name)?"已選":"選這張"}</button>
+      <button class="pick" type="button" aria-pressed="${picked(c.name)}" data-pick="${c.name}">${picked(c.name)?"✓ 已選":"選這張"}</button>
     </div>
     <div class="b"><div><span class="t">${esc(c.title)}</span><span class="ty">${TL[c.type]||c.type}</span></div>
     <div class="tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
-    <div class="o">${esc(c.order)}</div></div></div>`).join("") : '<div class="none">沒有符合的卡</div>';
+    <div class="o">${esc(c.order)}</div>${swatches(c)}${fonts(c)}</div></div>`).join("") : (hidden ? "" : '<div class="none">沒有符合的卡</div>')) + more;
+  if (hidden) $("#show-old").onclick = () => { showOld = true; chips(); render(); };
   document.querySelectorAll(".card").forEach(e => e.onclick = ev => {
     if (ev.target.closest("[data-pick]")) return;
     openCard(e.dataset.n);
@@ -169,14 +206,25 @@ function render(){
 
 function toggle(n){
   const i = picks.findIndex(p => p.name === n);
+  const c = cardBy(n);
   if (i >= 0) picks.splice(i, 1);
   else picks.push({name: n, role: ""});
+  if (i < 0 && picks.length === 1) trayOpen = true;  // 選第一張時自動展開
+  if (!picks.length) trayOpen = false;
   render();
   renderTray();
+  toast(i >= 0 ? `已取消「${c.title}」` : `已選「${c.title}」，共 ${picks.length} 張`);
+  const t = $("#tray"); t.classList.remove("bump"); void t.offsetWidth; t.classList.add("bump");
 }
 
 function renderTray(){
-  $("#pick-count").textContent = picks.length ? `已選 ${picks.length} 張（可跨類型混用）` : "還沒選卡";
+  $("#pick-count").textContent = picks.length ? `已選 ${picks.length} 張` : "還沒選卡";
+  $("#tray-hint").textContent = !picks.length ? "點卡片右上角的「選這張」開始" : (trayOpen ? "可跨類型混用" : picks.map(p => cardBy(p.name).title).join("、"));
+  $("#tray").classList.toggle("min", !trayOpen);
+  document.body.classList.toggle("tray-open", trayOpen);
+  $("#tray-toggle").style.display = picks.length ? "" : "none";
+  $("#clear-picks").style.display = picks.length ? "" : "none";
+  $("#tray-toggle").textContent = trayOpen ? "收起" : "展開";
   $("#picks").innerHTML = picks.length ? picks.map(p => {
     const c = cardBy(p.name);
     const opts = ROLES.map(r => `<option value="${r.v}"${p.role===r.v?" selected":""}>${r.l}</option>`).join("");
@@ -197,6 +245,8 @@ function openCard(n){
   $("#mi").innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h2 style="margin:0">${esc(c.title)} <small style="color:#888;font-size:13px">${c.name}</small></h2>
     <div><button class="btn${isOn?" l":""}" type="button" id="modal-pick">${isOn?"取消選取":"選這張"}</button><button class="btn l" type="button" onclick="closeM()">關閉</button></div></div>
     <div class="tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+    ${c.colors&&c.colors.length?`<div class="sec"><h3>配色 <small style="font-weight:400;color:#999">${c.colors_from=="card"?"卡片指定":"從預覽圖取的主要顏色"}，點色塊複製色碼</small></h3><div class="swl">${c.colors.map(h=>`<button type="button" data-hex="${h}"><i style="background:${h}"></i>${h}</button>`).join("")}</div></div>`:""}
+    ${c.fonts&&c.fonts.length?`<div class="sec"><h3>字型</h3><p>${c.fonts.map(esc).join("、")}</p></div>`:""}
     <div class="sec">${c.img?`<img src="${c.img}"><div style="font-size:12px;color:#777;margin-top:4px">${c.preview_kind=="real"?"這是真實範例圖。":"這是示意圖，用簡單圖形表示節奏或構圖，不是真實影片或照片。"}</div>`:`<div class="ph tall"><span>預覽圖待補</span></div>`}</div>
     <div class="sec"><h3>一句話指令</h3><p>${esc(c.order)}</p>
       <p style="margin-top:8px"><button class="btn" type="button" onclick="cpCard('${c.name}','order')">複製指令</button>
@@ -206,6 +256,7 @@ function openCard(n){
     ${c.prompt_en?`<div class="sec"><h3>英文提示詞</h3><p>${esc(c.prompt_en)}</p></div>`:""}
     <div class="meta">來源：${esc(c.source)}<br>授權：${esc(c.license)}</div>`;
   $("#modal-pick").onclick = () => { toggle(n); openCard(n); };
+  document.querySelectorAll("[data-hex]").forEach(b => b.onclick = () => copyText(b.dataset.hex).then(ok => toast(ok ? "已複製 " + b.dataset.hex : "複製失敗")));
   $("#modal").style.display = "flex";
 }
 function closeM(){ $("#modal").style.display = "none"; }
@@ -362,7 +413,8 @@ $("#out-types").innerHTML = OUTS.map(o => `<label><input type="radio" name="out"
 $("#toggle-brief").onclick = () => $("#briefbox").classList.toggle("show");
 $("#copy-full").onclick = () => doCopy("full");
 $("#copy-short").onclick = () => doCopy("short");
-$("#clear-picks").onclick = () => { picks.splice(0, picks.length); render(); renderTray(); };
+$("#clear-picks").onclick = () => { picks.splice(0, picks.length); trayOpen = false; render(); renderTray(); };
+$("#tray-toggle").onclick = () => { trayOpen = !trayOpen; renderTray(); };
 $("#modal").onclick = e => { if (e.target.id === "modal") closeM(); };
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeM(); });
 $("#q").oninput = render;

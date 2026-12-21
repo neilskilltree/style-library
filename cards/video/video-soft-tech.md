@@ -4,6 +4,8 @@ title: 柔和科技風
 type: video
 tags: [乾淨, 柔和, 好懂, 不露臉, 有零件]
 preview_kind: real
+colors: [#f9f8f8, #421836, #d6efe0, #f2958a, #cbaedb, #9accf2]
+fonts: [Noto Sans TC, Noto Serif TC, Newsreader]
 source: 自寫。節奏和版面學自傑森所長（@jasonxtsai）「四個 AI 代理差在哪？」，在 motion-library 逐格復刻並由 Neil 看過合格（2026-12-21）。預覽片的文字是自己寫的，也沒有放原片的角色
 license: 卡片文字和預覽片都是自己做的，歸 Neil 所有；字型是 Google Fonts 的 Noto Sans TC、Noto Serif TC、Newsreader（SIL OFL）
 ---

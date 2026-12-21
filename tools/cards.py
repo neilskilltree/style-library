@@ -30,6 +30,8 @@ def parse_card(path: Path) -> dict:
         "preview_kind": meta.get("preview_kind", "mock"),
         "source": meta.get("source", ""),
         "license": meta.get("license", ""),
+        "colors": meta.get("colors", []),
+        "fonts": meta.get("fonts", []),
         "order": section("一句話指令"),
         "rule": section("系統規則"),
         "notes": section("導演筆記"),

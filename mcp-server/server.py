@@ -73,13 +73,13 @@ def tool_get(args):
 
 TOOLS = [
     {"name": "search_styles",
-     "description": "搜尋風格庫的卡片（影片 video、照片 photo、輪播貼文 carousel、封面 cover）。可用感覺詞或主題搜尋；query 留空會列出全部。回傳卡名、感覺標籤和一句話指令。",
+     "description": "搜尋風格庫的卡片（影片 video、照片 photo、輪播貼文 carousel、封面 cover、插畫 illustration）。插畫卡是畫風，可以和其他類型的卡一起用。可用感覺詞或主題搜尋；query 留空會列出全部。回傳卡名、感覺標籤和一句話指令。",
      "inputSchema": {"type": "object", "properties": {
          "query": {"type": "string", "description": "感覺或主題，例如「輕快」「教學封面」"},
          "type": {"type": "string", "enum": TYPES, "description": "只找這一類（選填）"}},
          "required": ["query"]}},
     {"name": "get_style",
-     "description": "用卡名（英文 name 或中文 title）取得一張風格卡的完整內容：感覺標籤、一句話指令、系統規則、導演筆記。做影片、照片、輪播或封面前，先取卡再照著做。",
+     "description": "用卡名（英文 name 或中文 title）取得一張風格卡的完整內容：感覺標籤、一句話指令、系統規則、導演筆記。做影片、照片、輪播、封面或插畫前，先取卡再照著做。",
      "inputSchema": {"type": "object", "properties": {
          "name": {"type": "string", "description": "卡名，例如 video-bounce-flat 或 彈跳色塊"}},
          "required": ["name"]}},

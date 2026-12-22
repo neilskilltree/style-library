@@ -2,8 +2,8 @@
 import re
 from pathlib import Path
 
-TYPES = ["video", "photo", "carousel", "cover"]
-TYPE_LABEL = {"video": "影片", "photo": "照片", "carousel": "輪播貼文", "cover": "封面"}
+TYPES = ["video", "photo", "carousel", "cover", "illustration"]
+TYPE_LABEL = {"video": "影片", "photo": "照片", "carousel": "輪播貼文", "cover": "封面", "illustration": "插畫"}
 
 def parse_card(path: Path) -> dict:
     text = path.read_text(encoding="utf-8")

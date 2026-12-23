@@ -3,10 +3,10 @@ name: illustration-crayon-chibi
 title: 蠟筆 Q 版
 type: illustration
 tags: [可愛, 手繪感, 親切, 有點搞笑]
-preview_kind: mock
+preview_kind: real
 colors: [#2b2523, #f6b73c, #f2806b, #8ec5ee, #bda0e3, #f7a97c]
 source: 自寫。畫風參考 Lauren Tan 的演講投影片「All Code Is Slop (Except Mine)」（AI Engineer 頻道，YouTube O_zcc6Xl12g）；影片沒有寫插圖作者。只記錄畫法，沒有放原圖，也沒有沿用原圖的角色
-license: 卡片文字和預覽圖都是自己做的，歸 Neil 所有
+license: 卡片文字是自己寫的。預覽圖是 Neil 自己的角色，用 ChatGPT 生成後再手動修過
 ---
 
 ## 一句話指令
@@ -24,13 +24,16 @@ license: 卡片文字和預覽圖都是自己做的，歸 Neil 所有
 - 表情要誇張好懂：大笑、傻眼、無奈攤手、驚訝張嘴。一張圖只演一個情緒。
 - 背景：預設純白，方便去背。旁邊用幾條黃色或藍色短線表示強調。要交代場景時才畫滿。
 - 道具：把抽象的事變成一個拿得到的東西，例如把系統畫成捧在手上的小工廠。
+- 道具的線條要和手的外框一樣粗，形狀照真實物品，只有邊角微微歪。線太粗太碎會像絨毛玩具，太細太直會像電腦畫的。
+- 嘴巴裡只用一種顏色塗滿，不分舌頭和口腔。
 - 文字：對話框用一樣的粗線畫，裡面的字另外排版，選圓潤的手寫感字型，一個對話框只放一句。
 - 角色要用自己的，並先做一張定裝圖（正面、半身、三種表情），之後每張都拿它當參考，臉才不會變。
 - 怎麼搭配：
   - 輪播：一頁一張角色圖，配一句重點。
   - 短影音：角色放下方或角落當反應圖，換句子就換表情。
   - 長片：放在投影片右下角，大約佔畫面寬的四分之一到三分之一。
-- 預覽圖是用程式畫的物件，只示範線條、筆痕和配色，沒有角色，質感也比真的插圖簡單。
+- 預覽圖是 Neil 的定裝角色。去背的原檔在 `previews-src/illustration-crayon-chibi/neil.png`，畫新表情時拿它當參考圖，也可以直接疊到畫面上。
+- 角色請用 AI 繪圖畫，不要用程式硬畫，試過了不像。
 
 ## 英文提示詞
 cute chibi character illustration drawn with wax crayon, thick black grainy outlines with rough broken edges, flat colors filled with visible diagonal crayon strokes and tiny white specks of paper showing through, oversized head and tiny hands, upper body only, big expressive eyes, pink diagonal hatch marks on cheeks, a few loose white scribble highlights on dark areas, small yellow and light blue emphasis ticks, coral, yellow, light blue and lavender accents, plain white background, no gradients, no shading, no text

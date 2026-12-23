@@ -1,6 +1,6 @@
 # 授權與來源說明
 
-- 15 張卡的文字都是自己寫的。看板和 MCP server 也都是自己做的；預覽圖都是自己做的。
+- 16 張卡的文字都是自己寫的。看板和 MCP server 也都是自己做的；預覽圖都是自己做的。
 - 3 張影片卡（彈跳色塊、貼紙解說、形狀變身）參考了 MG Styles 15
   （https://github.com/Vincentwei1021/mg-styles-15，MIT，© 2026 Vincentwei1021）的風格觀念。
   只取觀念，沒有複製原文或程式碼。授權全文見 `MG-Styles-15-MIT-LICENSE.txt`，來源也寫在每張卡的 source / license 欄位。
@@ -16,6 +16,10 @@
   這支片是在 motion-library 復刻練習用的，原片、原片的角色和截圖都沒有放進這裡。
   預覽片 `previews/video-soft-tech.mp4` 和預覽圖是用自己做的零件、自己寫的文字重新做的，沒有角色。
   字型是 Google Fonts 的 Noto Sans TC、Noto Serif TC、Newsreader，都是 SIL OFL 授權。
+- 插畫卡「蠟筆 Q 版」（2026-12-22 新增）的畫風參考 Lauren Tan 的演講投影片（AI Engineer 頻道，YouTube O_zcc6Xl12g），
+  影片沒有寫插圖作者。這裡只用文字記錄畫法和原片時間點，原圖、截圖和原圖的角色都沒有放進來。
+  預覽圖是 Neil 自己的角色（2026-12-23 定稿）：以他自己的卡通頭像為起點，用 AI 繪圖工具（vidIQ、ChatGPT）生成，再手動修過；
+  生成時沒有上傳 Lauren 的原圖，膚色是參考原圖取的色。
 - 另外 5 張影片卡（彈跳色塊、毛絨毛線世界、岩彩國風、形狀變身、貼紙解說）在 2026-12-21 標成「舊版靈感」，
   因為它們不是從復刻合格的作品整理出來的，只當靈感參考。
 

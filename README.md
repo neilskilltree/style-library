@@ -8,7 +8,7 @@
 
 1. 用瀏覽器打開 `index.html`（或 `board/index.html`）。不需要網路，也不需要伺服器。
 2. 在卡片右上角按「選這張」。不同類型可以一起選。需要的話，在下方托盤幫每張卡指定角色（文字、顏色、動態、版面、整體）。
-3. 選要做的類型（封面、輪播貼文、照片、影片），把腳本或文案貼進框裡。尺寸、語言、頁數是選填。
+3. 選要做的類型（封面、輪播貼文、照片、影片、單張插畫），把腳本或文案貼進框裡。尺寸、語言、頁數是選填。
 4. 按「複製給 Agent」，會得到一份完整說明（含每張卡的指令和規則），直接貼給 Claude 或 Codex。
 5. 若對方已經能讀這個資料夾，或之後有 GitHub Pages 網址，可以用「複製短版」：只放卡片路徑和文案，比較短。
 
@@ -20,7 +20,7 @@
 style-library/
 ├─ index.html          看板（GitHub Pages 也用這份）
 ├─ board/index.html    同一份看板
-├─ cards/              風格卡（純文字 .md），分 video / photo / carousel / cover
+├─ cards/              風格卡（純文字 .md），分 video / photo / carousel / cover / illustration
 ├─ previews/           預覽圖 PNG（影片卡也可以放一支會動的 mp4）
 ├─ previews-src/       預覽圖的 HTML 原始檔
 ├─ mcp-server/         MCP server（選用）
@@ -38,7 +38,7 @@ style-library/
 ---
 name: cover-big-word        ← 英文卡名，也是檔名
 title: 大字直球
-type: cover                 ← video / photo / carousel / cover
+type: cover                 ← video / photo / carousel / cover / illustration
 tags: [直接, 醒目]
 preview_kind: real          ← real=真實範例圖，mock=示意圖
 colors: [#1d2b53, #ffd23f]  ← 選填：主色。沒寫的話看板從預覽圖自動取色
@@ -67,6 +67,12 @@ license: 自寫，歸 Neil 所有
   第一張是「柔和科技風」（`cards/video/video-soft-tech.md`）。
 - 預覽片裡的文字和角色要是自己的，不放原片的角色和截圖，因為這個 repo 是公開的。
 - 舊的 5 張影片卡標成「舊版靈感」，只當靈感參考，不再往下加。
+
+## 插畫卡
+
+- 插畫卡記的是「畫風」：線條、上色、配色、人物比例。它不限成品，可以和影片、輪播、封面卡一起選，例如「一頁一招」配「蠟筆 Q 版」。
+- 別人的原圖不放進這個 repo，因為這裡是公開的。預覽圖要用自己的圖。
+- 插圖要動起來時，動作做成 motion-library 的零件，這裡只管畫風。
 
 ## 新增一張卡
 

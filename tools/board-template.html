@@ -141,7 +141,8 @@ const OUTS = [
   {v:"cover", l:"封面"},
   {v:"carousel", l:"輪播貼文"},
   {v:"photo", l:"照片"},
-  {v:"video", l:"影片"}
+  {v:"video", l:"影片"},
+  {v:"illustration", l:"單張插畫"}
 ];
 const ROLES = [
   {v:"", l:"不指定角色"},
@@ -149,6 +150,7 @@ const ROLES = [
   {v:"colour", l:"顏色 colour"},
   {v:"motion", l:"動態 motion"},
   {v:"layout", l:"版面 layout"},
+  {v:"drawing", l:"畫風 drawing"},
   {v:"overall", l:"整體 overall"}
 ];
 const ROLE_L = Object.fromEntries(ROLES.map(r => [r.v, r.l]));
@@ -297,6 +299,16 @@ function job(){
   };
 }
 
+// 選了插畫卡時，多交代圖怎麼來。插畫卡是畫風，可以搭配任何類型。
+function drawingReqs(){
+  if (!picks.some(p => cardBy(p.name).type === "illustration")) return [];
+  return [
+    "插畫的部分用 AI 繪圖或手繪素材，不要用 HTML/CSS 或程式硬畫角色。要花錢的工具先問我。",
+    "畫面上的正式文字另外排版，不要讓繪圖工具寫字。",
+    "角色用我提供的；沒有附角色圖就先問我。不要畫成參考作品裡的角色，也不要照抄原圖。"
+  ];
+}
+
 function reqs(out){
   const common = "只套用上面風格卡寫的規則；皮（顏色、字、圖）可以依這次文案更換，但不要另外發明一套風格，也不要整張參考圖照抄。";
   if (out === "cover" || out === "carousel") {
@@ -311,6 +323,13 @@ function reqs(out){
     return [
       "先給 2–3 個構圖方案，等我選定再出最終檔。",
       "如果畫面上要有字，字必須和文案完全一致。",
+      common
+    ];
+  }
+  if (out === "illustration") {
+    return [
+      "先給 2–3 個草圖方案，等我選定再出最終檔。",
+      "最終檔給 PNG，盡量去背或純白底，方便放進影片、輪播和封面。",
       common
     ];
   }
@@ -372,7 +391,7 @@ function buildBrief(kind){
   }
   lines.push("");
   lines.push("【產出要求】");
-  reqs(j.out).forEach(r => lines.push("- " + r));
+  [...reqs(j.out), ...drawingReqs()].forEach(r => lines.push("- " + r));
   return lines.join("\n").trim() + "\n";
 }
 

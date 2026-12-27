@@ -26,6 +26,16 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:
 .kind.todo{background:#8a857ccc}
 .kind{position:absolute;left:8px;top:8px;font-size:12px;padding:3px 9px;border-radius:99px;background:#000a;color:#fff}
 .kind.real{background:#2b8a3ecc}
+.play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:#000a;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.play::after{content:"";border:solid transparent;border-width:11px 0 11px 18px;border-left-color:#fff;margin-left:5px}
+#modal video{display:block;width:100%;max-height:60vh;border-radius:10px;background:#e9e7e2}
+.fontpick{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;font-size:14px}
+.fontpick label{display:flex;align-items:center;gap:6px}
+.fontpick select{border:1px solid #bbb;border-radius:8px;padding:7px 8px;font-size:14px;background:#fff;max-width:200px}
+.fontpick .btn{padding:6px 12px;margin:0}
+.fr{border-top:1px solid #e5e5e5;padding:14px 0}
+#modal .fr img{display:block;background:none;border-radius:0;max-height:56px;margin:6px 0}
+.fr .fu{font-size:14px;color:#555;margin:0 0 8px}
 .pick{position:absolute;right:8px;top:8px;z-index:2;border:1px solid #222;background:#fff;border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer;font-weight:600}
 .pick:hover{background:#f0f0f0}
 .card.picked .pick{background:#2f6fed;border-color:#2f6fed;color:#fff}
@@ -117,6 +127,11 @@ textarea{min-height:72px;resize:vertical}
         <input type="text" id="notes-lang" placeholder="語言，例如 繁體中文">
         <input type="text" id="notes-count" placeholder="頁數或長度，例如 5 頁、15 秒">
       </div>
+      <div class="fontpick">
+        <label>標題字型 <select id="font-title"></select></label>
+        <label>影片字幕 <select id="font-caption"></select></label>
+        <button class="btn l" type="button" id="see-fonts">看字型樣子</button>
+      </div>
     </div>
     <div class="actions">
       <button class="btn" type="button" id="copy-full">複製給 Agent</button>
@@ -136,6 +151,7 @@ textarea{min-height:72px;resize:vertical}
 const BASE_URL = "";
 
 const CARDS = __DATA__;
+const FONTS = __FONTS__;
 const TL = __TL__;
 const OUTS = [
   {v:"cover", l:"封面"},
@@ -189,7 +205,7 @@ function render(){
   const hidden = match.length - list.length;
   const more = hidden ? `<div class="more">另有 ${hidden} 張舊版靈感卡沒顯示。<button type="button" id="show-old">顯示</button></div>` : "";
   $("#grid").innerHTML = (list.length ? list.map(c => `<div class="card${picked(c.name)?" picked":""}" data-n="${c.name}">
-    <div class="pv">${kind(c)}${c.img?`<img src="${c.img}" alt="">`:ph}
+    <div class="pv">${kind(c)}${c.img?`<img src="${c.img}" alt="">`:ph}${c.video?'<span class="play" role="img" aria-label="有預覽影片"></span>':""}
       <button class="pick" type="button" aria-pressed="${picked(c.name)}" data-pick="${c.name}">${picked(c.name)?"✓ 已選":"選這張"}</button>
     </div>
     <div class="b"><div><span class="t">${esc(c.title)}</span><span class="ty">${TL[c.type]||c.type}</span></div>
@@ -249,7 +265,7 @@ function openCard(n){
     <div class="tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
     ${c.colors&&c.colors.length?`<div class="sec"><h3>配色 <small style="font-weight:400;color:#999">${c.colors_from=="card"?"卡片指定":"從預覽圖取的主要顏色"}，點色塊複製色碼</small></h3><div class="swl">${c.colors.map(h=>`<button type="button" data-hex="${h}"><i style="background:${h}"></i>${h}</button>`).join("")}</div></div>`:""}
     ${c.fonts&&c.fonts.length?`<div class="sec"><h3>字型</h3><p>${c.fonts.map(esc).join("、")}</p></div>`:""}
-    <div class="sec">${c.img?`<img src="${c.img}"><div style="font-size:12px;color:#777;margin-top:4px">${c.preview_kind=="real"?"這是真實範例圖。":"這是示意圖，用簡單圖形表示節奏或構圖，不是真實影片或照片。"}</div>`:`<div class="ph tall"><span>預覽圖待補</span></div>`}</div>
+    <div class="sec">${c.video?`<video src="${pageBase()+c.video}" poster="${c.img}" controls autoplay muted loop playsinline></video><div style="font-size:12px;color:#777;margin-top:4px">預覽片只是其中一種排法，不用照抄。</div>`:c.img?`<img src="${c.img}"><div style="font-size:12px;color:#777;margin-top:4px">${c.preview_kind=="real"?"這是真實範例圖。":"這是示意圖，用簡單圖形表示節奏或構圖，不是真實影片或照片。"}</div>`:`<div class="ph tall"><span>預覽圖待補</span></div>`}</div>
     <div class="sec"><h3>一句話指令</h3><p>${esc(c.order)}</p>
       <p style="margin-top:8px"><button class="btn" type="button" onclick="cpCard('${c.name}','order')">複製指令</button>
       <button class="btn l" type="button" onclick="cpCard('${c.name}','raw')">複製整張卡</button></p></div>
@@ -261,7 +277,24 @@ function openCard(n){
   document.querySelectorAll("[data-hex]").forEach(b => b.onclick = () => copyText(b.dataset.hex).then(ok => toast(ok ? "已複製 " + b.dataset.hex : "複製失敗")));
   $("#modal").style.display = "flex";
 }
-function closeM(){ $("#modal").style.display = "none"; }
+function closeM(){ $("#modal").style.display = "none"; $("#mi").innerHTML = ""; }
+
+function openFonts(){
+  const now = id => ($("#font-title").value === id ? "（目前標題用這個）" : "") + ($("#font-caption").value === id ? "（目前字幕用這個）" : "");
+  $("#mi").innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h2 style="margin:0">內建字型</h2><button class="btn l" type="button" onclick="closeM()">關閉</button></div>
+    <p class="hint" style="margin:8px 0 14px">都可以免費商用。沒選的話，標題照風格卡寫的字型。</p>`
+    + FONTS.map(f => `<div class="fr"><strong>${esc(f.name)}</strong> <span style="font-size:13px;color:#777">${esc(f.kind)}${now(f.id)}</span>
+      ${f.img?`<img src="${f.img}" alt="${esc(f.name)}的樣子">`:""}<p class="fu">${esc(f.use)}</p>
+      <button class="btn l" type="button" data-font="title" data-id="${f.id}">標題用這個</button><button class="btn l" type="button" data-font="caption" data-id="${f.id}">字幕用這個</button></div>`).join("");
+  document.querySelectorAll("[data-font]").forEach(b => b.onclick = () => {
+    $("#font-" + b.dataset.font).value = b.dataset.id;
+    const top = $("#mi").scrollTop;
+    openFonts();
+    $("#mi").scrollTop = top;
+    toast((b.dataset.font === "title" ? "標題" : "字幕") + "改用「" + FONTS.find(f => f.id === b.dataset.id).name + "」");
+  });
+  $("#modal").style.display = "flex";
+}
 
 function toast(msg){
   const t = $("#toast");
@@ -295,7 +328,9 @@ function job(){
     script: $("#script").value.trim(),
     size: $("#notes-size").value.trim(),
     lang: $("#notes-lang").value.trim(),
-    count: $("#notes-count").value.trim()
+    count: $("#notes-count").value.trim(),
+    titleFont: FONTS.find(f => f.id === $("#font-title").value),
+    captionFont: FONTS.find(f => f.id === $("#font-caption").value)
   };
 }
 
@@ -353,6 +388,9 @@ function buildBrief(kind){
   if (j.size) lines.push("尺寸／比例：" + j.size);
   if (j.lang) lines.push("語言：" + j.lang);
   if (j.count) lines.push("頁數或長度：" + j.count);
+  const fontLine = f => f.name + "（" + f.font + "），" + f.use + "。下載：" + f.url;
+  if (j.titleFont) lines.push("標題字型（以這個為準，取代風格卡寫的）：" + fontLine(j.titleFont));
+  if (j.out === "video" && j.captionFont) lines.push("字幕字型（有字幕才用）：" + fontLine(j.captionFont));
   lines.push("");
   if (j.script) {
     lines.push("【文案／腳本】");
@@ -429,6 +467,10 @@ window.buildBrief = buildBrief;
 window.getPicks = () => picks.slice();
 
 $("#out-types").innerHTML = OUTS.map(o => `<label><input type="radio" name="out" value="${o.v}"> ${o.l}</label>`).join("");
+const fontOpts = (first, on) => `<option value="">${first}</option>` + FONTS.map(f => `<option value="${f.id}"${f.id === on ? " selected" : ""}>${esc(f.name)}（${esc(f.kind)}）</option>`).join("");
+$("#font-title").innerHTML = fontOpts("照風格卡", "");
+$("#font-caption").innerHTML = fontOpts("照風格卡", "gensen-rounded");
+$("#see-fonts").onclick = openFonts;
 $("#toggle-brief").onclick = () => $("#briefbox").classList.toggle("show");
 $("#copy-full").onclick = () => doCopy("full");
 $("#copy-short").onclick = () => doCopy("short");

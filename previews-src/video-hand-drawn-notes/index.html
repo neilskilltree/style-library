@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body, #root { width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+      #root { position: relative; }
+      .scene, .world, .world > div, .scene > div { position: absolute; inset: 0; }
+      .scene { opacity: 0; background: #fff; }
+      .world { transform-origin: 50% 50%; }
+      .dots { background-image: radial-gradient(circle, #dcdcdc 0, #dcdcdc 1.6px, rgba(220,220,220,0) 2.3px); background-size: 38.2px 38.2px; }
+      /* 芫荽體只有一種粗細，描一圈邊讓它跟粗黑線搭 */
+      #title-a span, #title-b span, #title-c span { -webkit-text-stroke: 3px #182033; }
+      #decision-card text, #sticky-notes text, #hand-note text, #tile-a text, #tile-b text { stroke: #182033; stroke-width: 1.6px; stroke-linejoin: round; }
+    </style>
+  </head>
+  <body>
+    <!-- 風格卡「手繪筆記風」的預覽：三段，硬切換場。
+         零件來自 motion-library，用 components/copy_component.py 複製進來。改過名字的：
+         title-a、title-b、title-c 是 marker-title；tile-a、tile-b、tile-c 是 flip-tile。其他的 id 就是零件名。
+         中文手寫字：uv run components/fonts.py 專案資料夾 fonts.json -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15.4" data-fps="30" data-width="1920" data-height="1080">
+      <div class="scene" id="scene-a">
+        <div class="dots"></div>
+        <div class="world">
+        <div id="tile-a" data-composition-id="tile-a" data-composition-src="compositions/tile-a.html" data-start="0" data-duration="4.4" data-track-index="1" data-width="1920" data-height="1080"
+          data-variable-values='{"moveTo": "", "flipAt": "", "popAt": 0, "x": 520, "y": 600, "size": 300, "glyph": "user", "label": "我", "labelSize": 60}'></div>
+        <div id="question-marks" data-composition-id="question-marks" data-composition-src="compositions/question-marks.html" data-start="0" data-duration="4.4" data-track-index="2" data-width="1920" data-height="1080"
+          data-variable-values='{"marks": "375,405 | 90 | 1.1\n520,365 | 130 | 1.6\n665,405 | 90 | 2.1", "moveBy": "", "outAt": ""}'></div>
+        <div id="sticky-notes" data-composition-id="sticky-notes" data-composition-src="compositions/sticky-notes.html" data-start="0" data-duration="4.4" data-track-index="3" data-width="1920" data-height="1080"
+          data-variable-values='{"notes": "0.9 | | 想題目 | 1060,280\n1.4 | | 寫文案 | 1400,330 | #d7e9ff\n1.9 | | 做圖片 | 1220,600 | #dcefc9", "width": 290, "height": 230, "textSize": 62, "font": "Hand"}'></div>
+        <div id="strike-x" data-composition-id="strike-x" data-composition-src="compositions/strike-x.html" data-start="0" data-duration="4.4" data-track-index="4" data-width="1920" data-height="1080"
+          data-variable-values='{"marks": "1090,300 | 560,500 | 2.9", "thickness": 13}'></div>
+        </div>
+        <div id="title-a" data-composition-id="title-a" data-composition-src="compositions/title-a.html" data-start="0" data-duration="4.4" data-track-index="17" data-width="1920" data-height="1080"
+          data-variable-values='{"intro": "", "words": "每週五都在 | 0.2\n趕貼文？ | 0.4 | 1", "markerAt": 0.6, "markerColor": "#ffcc40", "color": "#182033", "x": 526, "y": 50, "size": 92, "squeeze": 1, "wordGap": 0.2, "markerBox": "0.1, 0.1, 0.02, -0.06"}'></div>
+      </div>
+      <div class="scene" id="scene-b">
+        <div class="world">
+        <div id="doodle-bg" data-composition-id="doodle-bg" data-composition-src="compositions/doodle-bg.html" data-start="4.4" data-duration="6.0" data-track-index="5" data-width="1920" data-height="1080"
+          data-variable-values='{"seed": 7, "background": "#fffdf4", "keepClear": "560,30 | 800,130\n320,400 | 1380,620"}'></div>
+        <div id="dot-line" data-composition-id="dot-line" data-composition-src="compositions/dot-line.html" data-start="4.4" data-duration="6.0" data-track-index="6" data-width="1920" data-height="1080"
+          data-variable-values='{"lines": "720,560 | 1080,330 | -60 | 1.2\n740,605 | 1080,605 | 0 | 2.2\n720,650 | 1080,880 | 60 | 3.2", "color": "#50535e"}'></div>
+        <div id="tile-b" data-composition-id="tile-b" data-composition-src="compositions/tile-b.html" data-start="4.4" data-duration="6.0" data-track-index="7" data-width="1920" data-height="1080"
+          data-variable-values='{"moveTo": "", "flipAt": "", "popAt": 0, "x": 520, "y": 600, "size": 300, "glyph": "bot", "color": "#f7a26b", "label": "AI 幫手", "labelSize": 60}'></div>
+        <div id="decision-card" data-composition-id="decision-card" data-composition-src="compositions/decision-card.html" data-start="4.4" data-duration="6.0" data-track-index="8" data-width="1920" data-height="1080"
+          data-variable-values='{"cards": "1090,235 | 560,190 | #7ab3f8 | lightbulb | 挑好題目 | 1.4\n1090,510 | 560,190 | #a1c47f | list | 寫出初稿 | 2.4 | steps 3\n1090,785 | 560,190 | #fcd048 | search | 我來檢查 | 3.4", "textSize": 62}'></div>
+        <div id="highlight-box" data-composition-id="highlight-box" data-composition-src="compositions/highlight-box.html" data-start="4.4" data-duration="6.0" data-track-index="9" data-width="1920" data-height="1080"
+          data-variable-values='{"boxes": "4.5 | | 1068,765,604,230"}'></div>
+        </div>
+        <div id="title-b" data-composition-id="title-b" data-composition-src="compositions/title-b.html" data-start="4.4" data-duration="6.0" data-track-index="18" data-width="1920" data-height="1080"
+          data-variable-values='{"intro": "", "words": "交給 AI | 0.4\n三個步驟 | 0.6 | 1", "markerAt": 0.8, "markerColor": "#ffcc40", "color": "#182033", "x": 590, "y": 50, "size": 92, "squeeze": 1, "wordGap": 0.2, "markerBox": "0.1, 0.1, 0.02, -0.06"}'></div>
+      </div>
+      <div class="scene" id="scene-c">
+        <div class="dots"></div>
+        <div class="world">
+        <div id="closing-laptop" data-composition-id="closing-laptop" data-composition-src="compositions/closing-laptop.html" data-start="10.4" data-duration="5.0" data-track-index="10" data-width="1920" data-height="1080"
+          data-variable-values='{"x": 200, "y": 420, "width": 500, "height": 320, "lineWidth": 4.5, "drawAt": 0, "closeAt": ""}'></div>
+        <div id="tile-c" data-composition-id="tile-c" data-composition-src="compositions/tile-c.html" data-start="10.4" data-duration="5.0" data-track-index="11" data-width="1920" data-height="1080"
+          data-variable-values='{"moveTo": "", "flipAt": "", "popAt": 0.5, "x": 450, "y": 580, "size": 190, "glyph": "bot", "color": "#f7a26b", "label": ""}'></div>
+        <div id="post-drop" data-composition-id="post-drop" data-composition-src="compositions/post-drop.html" data-start="10.4" data-duration="5.0" data-track-index="12" data-width="1920" data-height="1080"
+          data-variable-values='{"from": "1240,330", "posts": "chart | 960,690 | 1.8\nphoto | 1290,690 | 2.2\nquote | 1620,690 | 2.6", "width": 270, "font": "Hand"}'></div>
+        <div id="clock-pill" data-composition-id="clock-pill" data-composition-src="compositions/clock-pill.html" data-start="10.4" data-duration="5.0" data-track-index="13" data-width="1920" data-height="1080"
+          data-variable-values='{"pills": "週五 5:00 | 1290,310 | 130 | 4:20>5:00 | 0.6,1.7 | 0.2"}'></div>
+        <div id="check-badge" data-composition-id="check-badge" data-composition-src="compositions/check-badge.html" data-start="10.4" data-duration="5.0" data-track-index="14" data-width="1920" data-height="1080"
+          data-variable-values='{"badges": "1090,540 | 2.2\n1420,540 | 2.6\n1750,540 | 3.0", "frame": 0, "size": 90, "thickness": 9}'></div>
+        <div id="hand-note" data-composition-id="hand-note" data-composition-src="compositions/hand-note.html" data-start="10.4" data-duration="5.0" data-track-index="15" data-width="1920" data-height="1080"
+          data-variable-values='{"notes": "我只要看一遍 | 1290,960 | 60 | 3.3", "align": "middle", "weight": 700, "color": "#182033"}'></div>
+        <div id="squiggle-line" data-composition-id="squiggle-line" data-composition-src="compositions/squiggle-line.html" data-start="10.4" data-duration="5.0" data-track-index="16" data-width="1920" data-height="1080"
+          data-variable-values='{"x": 1110, "y": 992, "width": 360, "drawAt": 3.5}'></div>
+        </div>
+        <div id="title-c" data-composition-id="title-c" data-composition-src="compositions/title-c.html" data-start="10.4" data-duration="5.0" data-track-index="19" data-width="1920" data-height="1080"
+          data-variable-values='{"intro": "", "words": "時間一到 | 0.3\n就寫好 | 0.5 | 1", "markerAt": 0.7, "markerColor": "#ffcc40", "color": "#182033", "x": 612, "y": 50, "size": 92, "squeeze": 1, "wordGap": 0.2, "markerBox": "0.1, 0.1, 0.02, -0.06"}'></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // 換場：直接硬切，不用轉場特效
+      const scenes = [["#scene-a", 0, 4.4], ["#scene-b", 4.4, 10.4], ["#scene-c", 10.4, 15.4]];
+      scenes.forEach(([scene, from, to]) => {
+        tl.set(scene, { opacity: 1 }, from);
+        if (to < 15.4) tl.set(scene, { opacity: 0 }, to);
+        // 鏡頭：標題不動，其他東西整段慢慢放大 3%
+        tl.fromTo(scene + " .world", { scale: 1 }, { scale: 1.03, duration: to - from, ease: "none" }, from);
+      });
+      tl.fromTo(".dots", { backgroundPosition: "0px 0px" }, { backgroundPosition: "114.6px 114.6px", duration: 15.4, ease: "none" }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

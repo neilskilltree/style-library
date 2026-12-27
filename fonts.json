@@ -1,0 +1,72 @@
+[
+  {
+    "id": "gensen-rounded",
+    "name": "源泉圓體",
+    "font": "GenSen Rounded 2 TW",
+    "kind": "圓體",
+    "use": "預設字型，字幕也用它。圓潤好讀",
+    "url": "https://raw.githubusercontent.com/ButTaiwan/gensen-font/master/otf/TW/GenSenRounded2TW-B.otf",
+    "weight": 700,
+    "license": "SIL OFL，可商用"
+  },
+  {
+    "id": "iansui",
+    "name": "芫荽",
+    "font": "Iansui",
+    "kind": "手寫",
+    "use": "端正的手寫感。只有一種粗細，當標題要描邊加粗",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/iansui/Iansui-Regular.ttf",
+    "weight": 400,
+    "license": "SIL OFL，可商用"
+  },
+  {
+    "id": "chenyuluoyan",
+    "name": "辰宇落雁體",
+    "font": "ChenYuluoyan 2.0 Thin",
+    "kind": "手寫",
+    "use": "像真人筆跡，有個性。字細又偏小，只適合短標題，要放大並描邊",
+    "url": "https://raw.githubusercontent.com/Chenyu-otf/chenyuluoyan_thin/main/ChenYuluoyan-2.0-Thin.ttf",
+    "weight": 400,
+    "license": "SIL OFL，可商用"
+  },
+  {
+    "id": "huninn",
+    "name": "粉圓",
+    "font": "Huninn",
+    "kind": "圓體",
+    "use": "比源泉圓體更活潑。只有一種粗細",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/huninn/Huninn-Regular.ttf",
+    "weight": 400,
+    "license": "SIL OFL，可商用"
+  },
+  {
+    "id": "chiron-goround",
+    "name": "昭源環方",
+    "font": "Chiron GoRound TC",
+    "kind": "圓體",
+    "use": "方一點的圓體，粗細可以調，粗體很飽滿",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/chirongoroundtc/ChironGoRoundTC%5Bwght%5D.ttf",
+    "weight": 800,
+    "license": "SIL OFL，可商用"
+  },
+  {
+    "id": "noto-sans-tc",
+    "name": "思源黑體",
+    "font": "Noto Sans TC",
+    "kind": "黑體",
+    "use": "中性、正式，粗細可以調",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf",
+    "weight": 800,
+    "license": "SIL OFL，可商用"
+  },
+  {
+    "id": "noto-serif-tc",
+    "name": "思源宋體",
+    "font": "Noto Serif TC",
+    "kind": "宋體",
+    "use": "文青、有質感，粗細可以調",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoseriftc/NotoSerifTC%5Bwght%5D.ttf",
+    "weight": 800,
+    "license": "SIL OFL，可商用"
+  }
+]

@@ -51,6 +51,14 @@ def palette(name, n=5):
             break
     return ["#%02x%02x%02x" % c for c in out]
 
+def font_list():
+    """內建字型清單（fonts.json），樣張嵌進看板。"""
+    fonts = json.loads((ROOT / "fonts.json").read_text(encoding="utf-8"))
+    for f in fonts:
+        p = ROOT / "previews" / "fonts" / f"{f['id']}.png"
+        f["img"] = "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode() if p.exists() else ""
+    return fonts
+
 def render_page():
     cards = load_cards(ROOT / "cards")
     cards.sort(key=lambda c: (TYPES.index(c["type"]) if c["type"] in TYPES else 99, c["name"]))
@@ -59,6 +67,7 @@ def render_page():
         row = {k: c[k] for k in ("name", "title", "type", "tags", "preview_kind", "source", "license", "order", "rule", "notes", "prompt_en", "raw")}
         row["path"] = f"cards/{c['type']}/{c['name']}.md"
         row["img"] = img_uri(c["name"])
+        row["video"] = f"previews/{c['name']}.mp4" if (ROOT / "previews" / f"{c['name']}.mp4").exists() else ""
         row["fonts"] = c["fonts"]
         row["colors"] = c["colors"] or palette(c["name"])
         row["colors_from"] = "card" if c["colors"] else "preview"
@@ -66,6 +75,7 @@ def render_page():
         data.append(row)
     tpl = (Path(__file__).resolve().parent / "board-template.html").read_text(encoding="utf-8")
     out = (tpl.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+              .replace("__FONTS__", json.dumps(font_list(), ensure_ascii=False).replace("</", "<\\/"))
               .replace("__TL__", json.dumps(TYPE_LABEL, ensure_ascii=False))
               .replace("__N__", str(len(cards))))
     return out, len(cards)

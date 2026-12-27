@@ -1,0 +1,13 @@
+[
+  {
+    "role": "Hand",
+    "use": "手寫感的標題、標籤和圖示名稱（中文）",
+    "font": "Iansui",
+    "license": "SIL OFL，可商用",
+    "google": "Iansui",
+    "files": {
+      "hand.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/iansui/Iansui-Regular.ttf",
+      "hand-bold.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/iansui/Iansui-Regular.ttf"
+    }
+  }
+]

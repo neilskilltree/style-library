@@ -12,6 +12,8 @@
 4. 按「複製給 Agent」，會得到一份完整說明（含每張卡的指令和規則），直接貼給 Claude 或 Codex。
 5. 若對方已經能讀這個資料夾，或之後有 GitHub Pages 網址，可以用「複製短版」：只放卡片路徑和文案，比較短。
 
+影片卡點開可以播放預覽片。影片沒有嵌進看板，所以要跟 `previews/` 資料夾放在一起才播得出來；只帶走單一個 `index.html` 時會顯示靜止圖。
+
 改完卡片後，執行 `uv run tools/build_board.py`，會同時更新 `index.html` 和 `board/index.html`。
 
 ## 裡面有什麼
@@ -21,6 +23,7 @@ style-library/
 ├─ index.html          看板（GitHub Pages 也用這份）
 ├─ board/index.html    同一份看板
 ├─ cards/              風格卡（純文字 .md），分 video / photo / carousel / cover / illustration
+├─ fonts.json          內建字型清單（中文，都能免費商用）
 ├─ previews/           預覽圖 PNG（影片卡也可以放一支會動的 mp4）
 ├─ previews-src/       預覽圖的 HTML 原始檔
 ├─ mcp-server/         MCP server（選用）
@@ -65,8 +68,17 @@ license: 自寫，歸 Neil 所有
 
 - 新的影片卡一定要來自 motion-library 復刻合格的作品，並附一支會動的預覽，放在 `previews/卡名.mp4`。
   第一張是「柔和科技風」（`cards/video/video-soft-tech.md`）。
+- 預覽片只放定案的那一版，壓到 0.5 MB 以內（例如 960×540），不然 Git 歷史會越來越大。
+- 卡片只寫這個風格認得出來的關鍵。版面、角色、顏色、字型都要能換，不要把預覽片的排法寫成規則。
+- 一張卡只有一種畫風，預覽片裡也不要混進別張卡的畫風。
 - 預覽片裡的文字和角色要是自己的，不放原片的角色和截圖，因為這個 repo 是公開的。
 - 舊的 5 張影片卡標成「舊版靈感」，只當靈感參考，不再往下加。
+
+## 字型
+
+- 內建字型列在 `fonts.json`：源泉圓體、芫荽、辰宇落雁體、粉圓、昭源環方、思源黑體、思源宋體。字型檔不放進 repo，用的時候照 `url` 下載。
+- 每張風格卡寫自己預設的字型。做的時候可以在看板換掉標題字型；影片字幕預設用源泉圓體。
+- 要增減字型：改 `fonts.json`，執行 `uv run --with playwright tools/render_fonts.py` 重做樣張，再執行 `uv run tools/build_board.py`。
 
 ## 插畫卡
 

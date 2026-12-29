@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="UTF-8" /><script src="assets/vendor/gsap.min.js"></script>
+<style>
+* { margin: 0; box-sizing: border-box; }
+html, body, #root { width: 1080px; height: 1920px; overflow: hidden; }
+/* 每個場景外面的顏色都跟這裡一樣，換場時才看不到接縫 */
+#root { position: relative; background: #b9d5f6; }
+.scene { position: absolute; inset: 0; }
+/* 3D 零件會照外面的 div 決定畫多大，包在 .scene 裡時要自己給大小 */
+.scene > div { position: absolute; inset: 0; }
+</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="20" data-fps="30" data-width="1080" data-height="1920">
+
+<div id="scene-a" class="scene">
+<div id="topic-check" data-composition-id="topic-check" data-composition-src="compositions/topic-check.html" data-variable-values='{"starts": "1.5, 3.3, 6, 7.1, 8.2", "length": 10.2, "captions": "0 | 影片題目[太多]\n1.5 | 先做成[題目卡]\n3.3 | 請[阿題]幫我看\n6 | [這個]最好\n7.1 | 再[檢查]一次\n8.2 | 今天就[拍它]", "sky": "#b9d5f6"}' data-start="0" data-duration="10.2" data-track-index="1" data-width="1080" data-height="1920"></div>
+</div>
+
+<div id="scene-b" class="scene">
+<div id="dispatch-plaza" data-composition-id="dispatch-plaza" data-composition-src="compositions/dispatch-plaza.html" data-variable-values='{"starts": "1.5, 4.1, 6.4, 8.1", "length": 10.3, "captain": "大頭機器人", "captions": "0 | 接著交給[隊長]\n1.5 | 一人[分一件]\n4.1 | 大家[同時做]\n6.4 | 做完[交回來]\n8.1 | [影片]完成", "sky": "#b9d5f6"}' data-start="9.7" data-duration="10.3" data-track-index="2" data-width="1080" data-height="1920"></div>
+<div id="chapter-progress" data-composition-id="chapter-progress" data-composition-src="compositions/chapter-progress.html" data-variable-values='{"chapter": 2, "chapters": 4, "title": "把工作分出去", "details": "", "length": 10.3, "top": 11}' data-start="9.7" data-duration="10.3" data-track-index="3" data-width="1080" data-height="1920"></div>
+</div>
+
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+// 像把鏡頭移到隔壁房間：舊的往左走，新的從右邊進來
+function moveNextDoor(from, to, seconds) {
+  tl.fromTo(from, { xPercent: 0 }, { xPercent: -100, duration: 0.5, ease: "power2.inOut" }, seconds);
+  tl.fromTo(to, { xPercent: 100 }, { xPercent: 0, duration: 0.5, ease: "power2.inOut" }, seconds);
+}
+moveNextDoor("#scene-a", "#scene-b", 9.7);
+tl.set({}, {}, 20);
+window.__timelines["main"] = tl;
+</script></body></html>
